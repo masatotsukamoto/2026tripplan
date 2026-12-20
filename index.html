@@ -258,7 +258,7 @@
 
         /* ===== 情報量削減・低学年対応 ===== */
         .modebar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-        .modebar button{min-height:56px;border-radius:16px;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}
+        .modebar button{min-height:56px;border-radius:16px;border:2px solid #0f766e;background:#ecfdf5;color:#0f766e;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}
         .modebar button.on{background:#fff;color:#0f766e}
         details.fold{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:10px;overflow:hidden}
         details.fold>summary{list-style:none;cursor:pointer;padding:16px;font-weight:800;color:#334155;font-size:15px;display:flex;justify-content:space-between;align-items:center;min-height:56px}
@@ -288,7 +288,8 @@
         .kid-big a.help{background:#dc2626}
         .top3-note{font-size:12px;color:#64748b;margin:6px 2px}
         @media print{details.fold>.fold-body{display:block}details.fold>summary::after{display:none}.modebar{display:none}}
-        body.kid .day-sub,body.kid .memo,body.kid .prog,body.kid .sug{display:none!important} body.kid .hrow .hb{font-size:16px;line-height:1.7}
+        body.kid .day-sub,body.kid .memo,body.kid .prog,body.kid .sug,body.kid .guide,body.kid .daynav,body.kid #decisions .sec-head,body.kid .nowcard .jump,body.kid #deadlineChip{display:none!important}
+        body.kid .nowcard{padding:16px} body.kid .hdr-en,body.kid .hdr-sub{display:none!important} body.kid h1{font-size:24px!important} body.kid .backtop{display:none!important} body.kid .sched-note{display:none!important} body.kid .meet h3{font-size:18px} body.kid .hrow .hb{font-size:16px;line-height:1.7}
 
         .qlink,.fun .links a,.persona-btn{min-height:44px;align-items:center}
         .persona-btn{display:inline-flex}
@@ -297,7 +298,7 @@
         .shop-route b{color:#0f766e}
     </style>
 </head>
-<body>
+<body class="kid">
 
 <!-- ヘッダー -->
 <div class="bg-gradient-to-br from-emerald-700 via-teal-700 to-cyan-700 text-white px-4 pt-10 pb-8">
@@ -305,15 +306,15 @@
         <div class="flex items-center gap-3 mb-1">
             <span class="text-4xl">🐄</span>
             <div>
-                <p class="text-emerald-100 text-xs font-medium tracking-widest uppercase">Kisarazu & Mother Farm Family Trip ・ 2026</p>
+                <p class="hdr-en text-emerald-100 text-xs font-medium tracking-widest uppercase">Kisarazu & Mother Farm Family Trip ・ 2026</p>
                 <h1 class="text-2xl font-bold leading-tight">木更津・マザー牧場 家族旅行</h1>
             </div>
         </div>
-        <p class="text-emerald-100 text-sm mt-2 ml-1">家族4人｜アウトレット＆グランピング＆牧場イベント</p>
+        <p class="hdr-sub text-emerald-100 text-sm mt-2 ml-1">家族4人｜アウトレット＆グランピング＆牧場イベント</p>
         <p class="text-white font-bold text-sm mt-1 ml-1">📅 2026/12/26（土）〜 12/27（日）・1泊2日</p>
         <div class="modebar" role="group" aria-label="みるモード">
             <button id="modeAdult" onclick="setMode(false)">👨‍👩‍👧 みんな</button>
-            <button id="modeKid" onclick="setMode(true)">🐷 こども</button>
+            <button id="modeKid" class="on" onclick="setMode(true)">🐷 こども</button>
         </div>
         <div class="flex gap-2 mt-4 flex-wrap adult-only">
             <span class="bg-white/15 rounded-lg px-3 py-1 text-xs font-bold">🚗 アクアライン</span>
@@ -363,12 +364,12 @@
             <div class="kid-picks">
                 <a class="kid-pick" href="#stampsSec"><span class="ke">🐷</span><span><b>こぶたの レース</b><span>2にちめ 10:45 ちゅうせん</span></span></a>
                 <a class="kid-pick" href="#stampsSec"><span class="ke">🐑</span><span><b>ひつじの 大行進</b><span>2にちめ 12:30</span></span></a>
-                <a class="kid-pick" href="#stampsSec"><span class="ke">♨️</span><span><b>カピバラ おんせん</b><span>15:30 ごろ</span></span></a>
+                <a class="kid-pick" href="#stampsSec"><span class="ke">🧈</span><span><b>バターづくり</b><span>1にちめ 17:00</span></span></a>
             </div>
             <div class="kid-big">
                 <a href="#stampsSec">🏆 スタンプ</a>
                 <a href="#pack">🧳 もちもの</a>
-                <a href="#d1">🛍️ 1にちめ</a>
+                <a href="#d1">🗓️ よてい</a>
                 <a class="help" href="#meetBox">🆘 こまったら</a>
             </div>
         </div>
@@ -397,7 +398,7 @@
             <li><span class="tag tag-check">要確認</span> 12/26・27はイルミネーション開催で牧場は19:30までの案内あり。グランピング宿泊者がBBQ前後に見られるか、当日クラブハウスで確認（予定には未組み込み）。</li></ul></div>
         </div></details>
         <div class="meet" id="meetBox"><h3 class="font-extrabold">📍 はぐれたときの約束 <span class="tag tag-check">家族で最終確認</span></h3>
-            <p class="text-sm mt-1">アウトレット：<b>フードコート入口付近</b>に集合。牧場：<b>クラブハウス前</b>に集合。かえでは近くの大人・スタッフに「家族とはぐれました」と言う。さえは集合時刻の10分前に場所を家族LINEへ。</p>
+            <p class="text-sm mt-1 adult-only">アウトレット：<b>フードコート入口付近</b>に集合。牧場：<b>クラブハウス前</b>に集合。かえでは近くの大人・スタッフに「家族とはぐれました」と言う。さえは集合時刻の10分前に場所を家族LINEへ。</p>
             <p class="kid-only" style="font-size:18px;font-weight:800;margin-top:8px">ちかくの おとなに この がめんを みせてね</p><a class="telbtn adult-only" href="tel:05017122679">📞 レンタカー 050-1712-2679</a><a class="telbtn adult-only" href="tel:0439373211">📞 マザー牧場 0439-37-3211</a></div>
         <details class="fold adult-only"><summary>🔋 でんち・チェックイン・未確定</summary><div class="fold-body">
         <div class="decision"><h3>🔋 電池が少ない・通信が弱い</h3><ul>
@@ -408,7 +409,7 @@
             <li>マザーイルミ（16:00〜19:30）へ宿泊者は行けるか。山の上エリアへの移動方法と戻り方</li>
             <li>BBQ開始時刻は固定か、イルミに合わせて前後できるか</li>
             <li>シャワー・トイレの場所と使える時間、タオル・アメニティの有無</li>
-            <li>朝体験（手しぼり・アルパカのおさんぽ）の集合場所と時刻</li>
+            <li>バター作り（17:00・食の体験工房）の集合と、BBQ開始時刻との調整</li><li>朝体験（手しぼり・アルパカのおさんぽ）の集合場所と時刻</li>
             <li>翌日のイベント時刻（こぶた抽選・ひつじの大行進）と、雨天中止の連絡方法</li></ul></div>
         <div class="decision" style="border-left-color:#7c3aed;margin-top:10px"><h3>🟣 未確定（決めたらここを更新）</h3><ul>
             <li>海ほたるPAに寄るか（往路の余裕次第）</li>
@@ -563,7 +564,7 @@
                 <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/thefarm/index.php">公式・グランピングTHE FARM</a></div>
             </article>
         </div></div></details>
-        <details class="fold"><summary>🔗 公式リンク集</summary><div class="fold-body"><div class="official-note">公式リンク集（2026/12/20確認）：<a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-winter-event/">マザー牧場・冬イベント</a>／<a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/information/illumination2026/">マザーイルミ</a>／<a target="_blank" rel="noopener" href="https://mitsui-shopping-park.com/mop/special/2612_sos/">アウトレットセール</a>／<a target="_blank" rel="noopener" href="https://www.umihotaru.com/">海ほたる</a>／<a target="_blank" rel="noopener" href="http://www.jartic.or.jp/">交通情報</a>。イベント時刻・開催可否は当日案内が優先です。イベント前はトイレと水分補給を先に。遠方の家族へは共有ボタンでこのURLを送ると、同じ旅程を見られます。</div></div></details>
+        <details class="fold"><summary>🔗 公式リンク集</summary><div class="fold-body"><div class="official-note">公式リンク集（2026/12/20確認）：<a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-winter-event/">マザー牧場・冬イベント</a>／<a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/information/illumination2026/">マザーイルミ</a>／<a target="_blank" rel="noopener" href="https://mitsui-shopping-park.com/mop/special/2612_sos/">アウトレットセール</a>／<a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/thefarm/activity/">宿泊者アクティビティ（バター作り17:00・無料）</a>／<a target="_blank" rel="noopener" href="https://www.umihotaru.com/">海ほたる</a>／<a target="_blank" rel="noopener" href="http://www.jartic.or.jp/">交通情報</a>。イベント時刻・開催可否は当日案内が優先です。イベント前はトイレと水分補給を先に。遠方の家族へは共有ボタンでこのURLを送ると、同じ旅程を見られます。</div></div></details>
     </section>
 
     <details class="fold adult-only"><summary>👨‍👩‍👧‍👧 メンバー・移動と予約</summary><div class="fold-body">
@@ -625,7 +626,7 @@
             <a href="#d1" style="background:#059669">1日目</a>
             <a href="#d2" style="background:#0d9488">2日目</a>
         </div>
-        <p class="text-xs text-slate-500 mb-2">時刻は目安。<span class="sug">紫タグ</span>は寄り道・段取りの提案。<b>日付バーで移動／見出しタップで開閉</b>。</p>
+        <p class="sched-note text-xs text-slate-500 mb-2">時刻は目安。<span class="sug">紫タグ</span>は寄り道・段取りの提案。<b>日付バーで移動／見出しタップで開閉</b>。</p>
         <div class="flex items-center gap-1.5 mb-3 flex-wrap adult-only">
             <button class="kidtoggle" id="kidBtn" onclick="toggleKid()"><i class="fa-solid fa-child-reaching"></i> こどもモード</button>
             <span class="flex-1"></span>
@@ -670,7 +671,8 @@
             <div class="hrow" data-name="シープショー" data-t="13:30" data-tip="ひつじの ショーと、うしの ちちしぼり たいけん🐑"><div class="hh">13:30</div><div class="hb"><b>アグロドーム「シープショー」</b>🐑／乳牛の手しぼり体験（13:30〜13:45）。</div></div>
             <div class="hrow" data-name="チェックイン" data-t="14:00" data-tip="イベントの あいまに、クラブハウスで かぎを うけとろう🔑"><div class="hh">14:00</div><div class="hb"><b>グランピング チェックイン</b>（14:00以降）。クラブハウスで「ドームテントスカイプレミアム」の鍵を受け取り。<span class="sug">イベントの合間に済ませると夜が楽</span></div></div>
             <div class="hrow" data-name="アヒルの 大行進" data-t="14:30" data-tip="アヒルが ずらっと あるくよ！ みのがさないで🦆"><div class="hh">14:30</div><div class="hb"><b>アヒルの大行進</b>🦆（14:30〜14:45）。</div></div>
-            <div class="hrow" data-name="テントで ひとやすみ" data-t="15:30" data-tip="フリードリンクと バターづくり たいけんも あるよ🧈"><div class="hh">15:30</div><div class="hb"><b>カピバラ温泉15:30（任意）→テントでひと休み</b>。フリードリンクや宿泊者限定のバター作り体験も。16:00からはマザーイルミ開始（BBQと重なるため、チェックイン時に行けるか確認）。</div></div>
+            <div class="hrow" data-name="テントで ひとやすみ" data-t="15:30" data-tip="フリードリンクと バターづくり たいけんも あるよ🧈"><div class="hh">15:30</div><div class="hb"><b>カピバラ温泉15:30（任意）→テントでひと休み</b>。フリードリンクでひと休み。16:00からはマザーイルミ開始（BBQと重なるため、チェックイン時に行けるか確認）。</div></div>
+            <div class="hrow" data-name="バターづくり" data-t="17:00" data-tip="じぶんで つくった バターを BBQで たべよう🧈"><div class="hh">17:00</div><div class="hb"><b>バター作り体験</b>🧈 宿泊者限定・無料、17:00〜17:15、食の体験工房。作ったバターは夕食BBQでバケットやお肉につけて。<span class="sug">BBQ開始と重なるので、チェックイン時に集合・移動を確認</span></div></div>
             <div class="hrow" data-name="BBQ スタート" data-t="17:00" data-tip="テントの まえの デッキで BBQ！ ギュウロースと ソーセージ🔥"><div class="hh">17:00</div><div class="hb"><b>プライベートBBQ</b>🔥 屋根・カーテン・ガスストーブ付きデッキで。牛ロースステーキ・手造りソーセージ・ジャーサラダ・特製ミルクスープ・スモアなど。</div></div>
             <div class="hrow" data-name="たきびと 星空" data-t="19:30" data-tip="キャンプファイヤーで マシュマロを やこう。星も みえるかな🌌"><div class="hh">19:30</div><div class="hb"><b>焚き火ナイト</b>🌌 キャンプファイヤーで焼きマシュマロや星空観賞。</div></div>
             <div class="hrow" data-t="21:00"><div class="hh">21:00</div><div class="hb">BBQ・焚き火はこの頃まで。<b>22:00以降は静寂時間</b>。</div></div>
@@ -1046,7 +1048,7 @@
         {k:'f', em:'🔥', n:'BBQ＆たきび'},
         {k:'g', em:'🌌', n:'ほしぞら'},
         {k:'h', em:'🍦', n:'ソフトクリーム'},
-        {k:'i', em:'♨️', n:'カピバラおんせん'},
+        {k:'i', em:'🧈', n:'バターづくり'},
         {k:'j', em:'🐏', n:'ひつじの大行進'},
         {k:'k', em:'🔎', n:'ウォークラリー'},
         {k:'l', em:'✨', n:'イルミ・しゃしん'}
@@ -1087,9 +1089,10 @@
         document.getElementById('kidBtn').classList.toggle('on', on);
         try { localStorage.setItem('kisarazu_kid', on ? '1' : '0'); } catch(e){}
     }
-    if (localStorage.getItem('kisarazu_kid') === '1'){
+    if (new URLSearchParams(location.search).get('mode')==='adult' || localStorage.getItem('kisarazu_kid')==='0'){document.body.classList.remove('kid');var _ka=document.getElementById('modeKid');if(_ka)_ka.classList.remove('on');try{localStorage.setItem('kisarazu_kid','0')}catch(e){}} else if (localStorage.getItem('kisarazu_kid') !== '0'){
         document.body.classList.add('kid');
-        setMode(true);
+        var _k=document.getElementById('modeKid'); if(_k)_k.classList.add('on');
+        document.querySelectorAll('.day').forEach(function(d){d.classList.add('collapsed')});
     }
 
     // ===== 持ち物リスト =====
@@ -1099,7 +1102,7 @@
         ['グランピング・BBQ', ['かいちゅうでんとう','モバイルバッテリー','ほしぞら アプリ','ブランケット','ウェットティッシュ']],
         ['こどもの もの', ['きがえ（あつて）','おやつ（ドライブ用）','のみもの','エコバッグ','おきにいりの ぬいぐるみ','パジャマ・はぶらし','こぜに（エサやり・ウォークラリー台紙用）','もこもこ小物（ひつじコーデ用・任意）']]
     ];
-    if(!document.body.classList.contains('kid')){var _a=document.getElementById('modeAdult');if(_a)_a.classList.add('on');}
+    if(!document.body.classList.contains('kid')){var _a=document.getElementById('modeAdult');if(_a)_a.classList.add('on');}else{var _k2=document.getElementById('modeKid');if(_k2)_k2.classList.add('on');}
     function loadPack(){ try { return JSON.parse(localStorage.getItem('kisarazu_pack')||'{}'); } catch(e){ return {}; } }
     function renderPack(){
         var got = loadPack(), box = document.getElementById('packBox'), total = 0, done = 0;
@@ -1147,7 +1150,7 @@
     }
 
     function shareTrip(){
-        var data={title:document.title,text:'木更津・マザー牧場 家族旅行 12/26〜27',url:location.href.split('?')[0]};
+        var data={title:document.title,text:'木更津・マザー牧場 家族旅行 12/26〜27',url:location.href.split('?')[0]+'?mode=adult'};
         if(navigator.share){ navigator.share(data).catch(function(){}); }
         else if(navigator.clipboard){ navigator.clipboard.writeText(data.url).then(function(){ alert('URLをコピーしました'); }); }
     }
