@@ -398,7 +398,7 @@
         </div></details>
         <div class="meet" id="meetBox"><h3 class="font-extrabold">📍 はぐれたときの約束 <span class="tag tag-check">家族で最終確認</span></h3>
             <p class="text-sm mt-1">アウトレット：<b>フードコート入口付近</b>に集合。牧場：<b>クラブハウス前</b>に集合。かえでは近くの大人・スタッフに「家族とはぐれました」と言う。さえは集合時刻の10分前に場所を家族LINEへ。</p>
-            <a class="telbtn" href="tel:05017122679">📞 レンタカー 050-1712-2679</a><a class="telbtn" href="tel:0439373211">📞 マザー牧場 0439-37-3211</a></div>
+            <p class="kid-only" style="font-size:18px;font-weight:800;margin-top:8px">ちかくの おとなに この がめんを みせてね</p><a class="telbtn adult-only" href="tel:05017122679">📞 レンタカー 050-1712-2679</a><a class="telbtn adult-only" href="tel:0439373211">📞 マザー牧場 0439-37-3211</a></div>
         <details class="fold adult-only"><summary>🔋 でんち・チェックイン・未確定</summary><div class="fold-body">
         <div class="decision"><h3>🔋 電池が少ない・通信が弱い</h3><ul>
             <li>出発前に一度開いておくと、通信が弱い場所でも保存済みの表示を開ける場合があります。集合場所・返却時刻のスクリーンショットも併用してね。</li>
@@ -905,14 +905,14 @@
             cur.row.classList.add('now');
             var n=document.createElement('span'); n.className='nowtag'; n.textContent='いま';
             cur.row.querySelector('.hb').prepend(n);
-            cur.day.classList.remove('collapsed');
+            if(!document.body.classList.contains('kid'))cur.day.classList.remove('collapsed');
             curRow = cur.row;
         }
         if (next){
             next.row.classList.add('next');
             var x=document.createElement('span'); x.className='nexttag'; x.textContent='つぎ';
             next.row.querySelector('.hb').prepend(x);
-            next.day.classList.remove('collapsed');
+            if(!document.body.classList.contains('kid'))next.day.classList.remove('collapsed');
             if (!curRow) curRow = next.row;
         }
 
