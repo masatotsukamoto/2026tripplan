@@ -2,7 +2,9 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="2026/12/26〜27 木更津アウトレット＆マザー牧場グランピング 家族4人の旅程・持ち物・困ったときの判断メモ">
+    <meta name="theme-color" content="#0f766e">
     <title>木更津・マザー牧場 グランピング 1泊2日（下北沢発・2026/12/26〜27）</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -18,7 +20,7 @@
         .daynav a:active { opacity:.7; }
 
         /* 折りたたみ日カード */
-        .day { background:#fff; border-radius:16px; box-shadow:0 1px 2px rgba(0,0,0,.05); margin-bottom:12px; overflow:hidden; border-left:5px solid var(--c); scroll-margin-top:58px; }
+        section[id]{scroll-margin-top:16px} .day { background:#fff; border-radius:16px; box-shadow:0 1px 2px rgba(0,0,0,.05); margin-bottom:12px; overflow:hidden; border-left:5px solid var(--c); scroll-margin-top:58px; }
         .day.today { box-shadow:0 0 0 2px var(--c), 0 1px 2px rgba(0,0,0,.05); }
         .day-head { width:100%; display:flex; align-items:center; gap:8px; padding:12px 14px; background:none; border:none; cursor:pointer; text-align:left; font-family:inherit; }
         .day-ttl { flex:1; min-width:0; font-weight:700; color:#334155; font-size:14px; }
@@ -210,6 +212,27 @@
                       font-family:inherit; font-size:13px; color:#334155; padding:4px 2px; outline:none; }
         .drow input:focus { border-bottom-color:#14b8a6; }
         .drow input::placeholder { color:#cbd5e1; }
+
+        /* ===== 2026-12-20 大幅改修 ===== */
+        :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+        .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+        .quick a,.quick button{min-height:58px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:#0f766e;text-decoration:none;border:none;font-family:inherit;cursor:pointer;padding:6px 2px}
+        .quick .qi{font-size:20px}
+        .decision{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:10px;border-left:5px solid #f59e0b}
+        .decision h3{font-weight:800;color:#92400e;font-size:15px;margin-bottom:6px}
+        .decision li{font-size:13.5px;line-height:1.55;color:#475569;margin-left:18px;list-style:disc}
+        .tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 8px;vertical-align:1px}
+        .tag-fix{background:#dcfce7;color:#166534}.tag-opt{background:#ede9fe;color:#6d28d9}.tag-check{background:#fef3c7;color:#92400e}
+        .meet{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px dashed #f59e0b;border-radius:16px;padding:14px}
+        .meet b{color:#9a3412}
+        #bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+        #bottomNav a,#bottomNav button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:700;color:#475569;text-decoration:none;background:none;border:none;font-family:inherit;cursor:pointer;min-height:48px;justify-content:center}
+        #bottomNav .bi{font-size:19px}
+        body{padding-bottom:110px}
+        .backtop{bottom:96px}
+        .wish textarea{width:100%;border:1.5px dashed #cbd5e1;border-radius:12px;padding:10px;font-family:inherit;font-size:14px;min-height:74px;background:#fff}
+        @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+        @media print{#bottomNav,.backtop,.quick{display:none!important}body{padding-bottom:0;background:#fff}.day.collapsed .day-body{display:block}}
     </style>
 </head>
 <body>
@@ -242,7 +265,7 @@
             <p class="lbl">🕐 いま の よてい</p>
             <p class="act" id="nowAct">よみこみちゅう…</p>
             <div class="nx" id="nowNext"></div>
-            <button class="jump" onclick="jumpNow()"><i class="fa-solid fa-location-crosshairs"></i> いまの ばしょへ</button>
+            <p id="deadlineChip" style="margin-top:10px;font-size:12px;font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 10px;display:inline-block"></p><br><button class="jump" onclick="jumpNow()"><i class="fa-solid fa-location-crosshairs"></i> いまの ばしょへ</button>
         </div>
 
         <!-- 案内役のひとこと -->
@@ -264,6 +287,40 @@
                 <span>12/26 しゅっぱつ</span><span>12/27 かえる</span>
             </div>
         </div>
+    </section>
+
+
+    <section class="fade-in" aria-label="すぐ使う">
+        <div class="quick">
+            <a href="https://www.google.com/maps/search/?api=1&query=三井アウトレットパーク+木更津"><span class="qi">🛍️</span>アウトレット地図</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=マザー牧場"><span class="qi">🐄</span>牧場地図</a>
+            <a href="https://www.google.com/search?q=富津市+天気+12月26日"><span class="qi">🌤️</span>天気</a>
+            <button onclick="shareTrip()"><span class="qi">🔗</span>家族に共有</button>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-2 px-1">運転中は触らず、同乗者が開いてね。共有ボタンはこのページのURLを送ります。</p>
+    </section>
+
+    <section class="fade-in" id="decisions">
+        <div class="sec-head"><span class="text-xl">🧭</span><h2>迷ったら、ここだけ見て</h2></div>
+        <div class="decision"><h3>⏰ 遅れたときの優先順位</h3><ul>
+            <li><b>守る：</b>12:00アウトレット出発／12:45こぶた抽選券／15:00牧場出発（2日目）／20:00返却</li>
+            <li><b>削れる：</b>バッグ・服は2〜3店まで、海ほたる寄り道、2日目ランチの長居</li>
+            <li>30分遅れたら買い物を1店減らす。1時間遅れたらTASAKIかバッグのどちらか一方に絞る。</li></ul></div>
+        <div class="decision"><h3>🌧️ 雨・強風・寒さ</h3><ul>
+            <li>動物イベントは雨天・荒天で中止の場合あり。入場時に公式タイムスケジュールで再確認。</li>
+            <li>寒い日は屋外滞在を短くし、テント休憩とBBQを主役に。防寒具・カイロは車内ですぐ出せる場所へ。</li>
+            <li><span class="tag tag-check">要確認</span> 12/26・27はイルミネーション開催で牧場は19:30までの案内あり。グランピング宿泊者がBBQ前後に見られるか、当日クラブハウスで確認（予定には未組み込み）。</li></ul></div>
+        <div class="meet"><h3 class="font-extrabold">📍 はぐれたときの約束 <span class="tag tag-check">家族で最終確認</span></h3>
+            <p class="text-sm mt-1">アウトレット：<b>フードコート入口付近</b>に集合。牧場：<b>クラブハウス前</b>に集合。かえでは近くの大人・スタッフに「家族とはぐれました」と言う。さえは集合時刻の10分前に場所を家族LINEへ。</p></div>
+        <div class="decision"><h3>🔋 電池が少ない・通信が弱い</h3><ul>
+            <li>出発前に一度開いておくと、通信が弱い場所でも保存済みの表示を開ける場合があります。集合場所・返却時刻のスクリーンショットも併用してね。</li>
+            <li>集合場所と返却時刻だけスクリーンショットしておくと安心。</li>
+            <li>家族LINEへは共有ボタンからURLを送り、全員が同じ最新版を見る。</li></ul></div>
+        <div class="decision" style="border-left-color:#7c3aed;margin-top:10px"><h3>🟣 未確定（決めたらここを更新）</h3><ul>
+            <li>海ほたるPAに寄るか（往路の余裕次第）</li>
+            <li>2日目帰路の寄り道をするか（15:00出発を守れる場合のみ）</li>
+            <li>バッグ・服で回る2〜3店の最終選定</li>
+            <li>イルミネーションを見るか（宿泊者可否を確認後）</li></ul></div>
     </section>
 
     <!-- ===== 旅のメンバー ===== -->
@@ -412,12 +469,19 @@
     </section>
 
     <!-- ===== 持ち物リスト ===== -->
-    <section class="fade-in">
+    <section class="fade-in" id="pack">
         <div class="sec-head"><span class="text-xl">🧳</span><h2>持ち物チェック</h2>
             <span class="ml-auto text-xs font-bold text-teal-700" id="packCount">0 / 0</span>
         </div>
         <div id="packBox"></div>
         <p class="text-[11px] text-slate-400 px-1">チェックは この端末に保存されます。</p>
+    </section>
+
+
+    <section class="fade-in wish" id="wish">
+        <div class="sec-head"><span class="text-xl">⭐</span><h2>ほしいもの・やりたいこと（自分用メモ）</h2></div>
+        <textarea id="wishBox" placeholder="例）あや：T-fal、バッグ候補…／さえ：写真スポット…／かえで：こぶたレース" aria-label="ほしいものメモ"></textarea>
+        <p class="text-[11px] text-slate-400 mt-1 px-1">この端末だけに保存。家族共有はされません。</p>
     </section>
 
     <!-- ===== 旅日記 ===== -->
@@ -473,7 +537,7 @@
     </section>
 
     <!-- ===== 当日の注意 ===== -->
-    <section class="fade-in">
+    <section class="fade-in" id="help">
         <div class="sec-head"><span class="text-xl">⚠️</span><h2>当日に向けての注意（3つ）</h2></div>
         <div class="tip"><i class="fa-solid fa-car"></i><p class="text-sm text-slate-600"><b>帰りは15:00出発を厳守</b>：アクアライン上りの夕方渋滞を避けるため。返却期限は20:00で、給油の時間も見込んであります。</p></div>
         <div class="tip"><i class="fa-solid fa-ticket"></i><p class="text-sm text-slate-600"><b>こぶたのレースの抽選券</b>：1日目は12:45〜、2日目は10:45〜配布。会場へ早めに。</p></div>
@@ -485,17 +549,13 @@
 
 </div>
 
-<!-- 合計バー -->
-<div id="totalBar">
-    <div>
-        <p class="text-xs text-cyan-100 mb-0.5">宿泊</p>
-        <p class="font-bold text-lg">🏕 マザー牧場 グランピング</p>
-    </div>
-    <div class="text-right">
-        <p class="text-xs text-cyan-100 mb-0.5">レンタカー返却</p>
-        <p class="font-bold text-lg">12/27 20:00 まで</p>
-    </div>
-</div>
+<nav id="bottomNav" aria-label="ページ内ナビ">
+    <button onclick="jumpNow()"><span class="bi">🕐</span>いま</button>
+    <a href="#d1"><span class="bi">🛍️</span>1日目</a>
+    <a href="#d2"><span class="bi">🐑</span>2日目</a>
+    <a href="#pack"><span class="bi">🧳</span>持ち物</a>
+    <a href="#help"><span class="bi">🆘</span>困った時</a>
+</nav>
 
 <!-- トップへ戻る -->
 <button id="backtop" class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="トップへ戻る"><i class="fa-solid fa-arrow-up"></i></button>
@@ -638,9 +698,9 @@
             act.textContent = 'たび おわり。おつかれさま！ 🎉';
             nx.innerHTML = 'また いこうね！';
         } else {
-            act.textContent = cur ? label(cur.row) : (next ? 'もうすぐ はじまるよ ✨' : 'ゆっくり じかん ☕');
+            act.textContent = cur ? (cur.row.dataset.name||label(cur.row)) : (next ? 'もうすぐ はじまるよ ✨' : 'ゆっくり じかん ☕');
             nx.innerHTML = next
-                ? '<span style="color:#a5f3fc">つぎは '+next.row.dataset.t+'</span><br>'+label(next.row)
+                ? '<span style="color:#a5f3fc">つぎは '+next.row.dataset.t+'</span><br>'+(next.row.dataset.name||label(next.row))
                   +'<div style="margin-top:4px">あと <span class="cd">'+fmtLeft(next.at-t)+'</span></div>'
                 : 'きょうの よていは これで さいご 🌙';
         }
@@ -709,6 +769,11 @@
             firstRun = false;
         }
 
+        var dc=document.getElementById('deadlineChip');
+        if(dc){
+            var dep=new Date('2026-12-26T08:00:00'), ret=new Date('2026-12-27T20:00:00');
+            dc.textContent = t<dep ? '🚗 出発まで '+fmtLeft(dep-t) : (t<ret ? '🔑 レンタカー返却 12/27 20:00 まで '+fmtLeft(ret-t) : '🔑 返却期限を過ぎています');
+        }
         // --- 進みぐあい ---
         var pct = Math.max(0, Math.min(100, (t-start)/(end-start)*100));
         document.getElementById('progFill').style.width = pct+'%';
@@ -822,13 +887,25 @@
         });
     }
 
+    function shareTrip(){
+        var data={title:document.title,text:'木更津・マザー牧場 家族旅行 12/26〜27',url:location.href.split('?')[0]};
+        if(navigator.share){ navigator.share(data).catch(function(){}); }
+        else if(navigator.clipboard){ navigator.clipboard.writeText(data.url).then(function(){ alert('URLをコピーしました'); }); }
+    }
+    (function(){ var w=document.getElementById('wishBox'); if(!w) return;
+        w.value=localStorage.getItem('kisarazu_wish')||'';
+        w.addEventListener('input',function(){ localStorage.setItem('kisarazu_wish',w.value); });
+    })();
+    if('serviceWorker' in navigator && location.protocol==='https:'){
+        navigator.serviceWorker.register('sw.js').catch(function(){});
+    }
     // ===== 起動 =====
     renderPack();
     renderDiary();
     renderStamps();
     refresh();
     setInterval(refresh, 60000);          // 毎分更新
-    setTimeout(jumpNow, 600);             // 起動時に「いま」へ
+    // 起動時は上部カードを見せる（自動スクロールしない）
 </script>
 
 </body>
