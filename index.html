@@ -228,13 +228,32 @@
         .tag-fix{background:#dcfce7;color:#166534}.tag-opt{background:#ede9fe;color:#6d28d9}.tag-check{background:#fef3c7;color:#92400e}
         .meet{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px dashed #f59e0b;border-radius:16px;padding:14px}
         .meet b{color:#9a3412}
-        #bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+        #bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(6,1fr);padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
         #bottomNav a,#bottomNav button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:700;color:#475569;text-decoration:none;background:none;border:none;font-family:inherit;cursor:pointer;min-height:48px;justify-content:center}
         #bottomNav .bi{font-size:19px}
         body{padding-bottom:110px}
         .backtop{bottom:96px}
         .wish textarea{width:100%;border:1.5px dashed #cbd5e1;border-radius:12px;padding:10px;font-family:inherit;font-size:14px;min-height:74px;background:#fff}
         @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+        /* ===== 2026-12-20 ネット情報・おたのしみ ===== */
+        .persona-bar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
+        .persona-bar::-webkit-scrollbar{display:none}
+        .persona-btn{flex:0 0 auto;border:1.5px solid #99f6e4;background:#fff;color:#0f766e;font-family:inherit;font-weight:800;font-size:12px;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:38px}
+        .persona-btn.on{background:#0f766e;color:#fff;border-color:#0f766e}
+        .fun-grid{display:grid;grid-template-columns:1fr;gap:10px}
+        @media(min-width:560px){.fun-grid{grid-template-columns:1fr 1fr}}
+        .fun{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-top:5px solid #14b8a6}
+        .fun.hide{display:none}
+        .fun h3{font-weight:800;color:#134e4a;font-size:15px;line-height:1.35}
+        .fun .when{font-size:12px;font-weight:800;color:#c2410c;margin:3px 0 6px}
+        .fun p{font-size:13px;line-height:1.55;color:#475569}
+        .fun .fit{margin-top:8px;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5;color:#115e59}
+        .fun .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+        .fun .links a{font-size:12px;font-weight:800;text-decoration:none;background:#ecfeff;color:#0e7490;border-radius:999px;padding:6px 10px}
+        .who-chip{display:inline-block;font-size:10.5px;font-weight:800;background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 8px;margin-right:4px}
+        .official-note{font-size:11.5px;color:#64748b;line-height:1.6;background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:10px 12px;margin-top:10px}
+        .official-note a{color:#0e7490;font-weight:700}
         @media print{#bottomNav,.backtop,.quick{display:none!important}body{padding-bottom:0;background:#fff}.day.collapsed .day-body{display:block}}
     </style>
 </head>
@@ -306,7 +325,7 @@
     <section class="fade-in" id="decisions">
         <div class="sec-head"><span class="text-xl">🧭</span><h2>迷ったら、ここだけ見て</h2></div>
         <div class="decision"><h3>⏰ 遅れたときの優先順位</h3><ul>
-            <li><b>守る：</b>12:00アウトレット出発（抽選券12:45配布開始直後を目指す。遅れたら2日目10:45が本命）／15:00牧場出発（2日目）／20:00返却</li>
+            <li><b>守る：</b>12:00アウトレット出発（こぶた抽選12:45は到着前で間に合わない前提。選手参加は2日目10:45が本命）／15:00牧場出発（2日目）／20:00返却</li>
             <li><b>削れる：</b>バッグ・服は2〜3店まで、海ほたる寄り道、2日目ランチの長居</li>
             <li>30分遅れたら買い物を1店減らす。1時間遅れたらTASAKIかバッグのどちらか一方に絞る。</li></ul></div>
         <div class="decision"><h3>🌧️ 雨・強風・寒さ</h3><ul>
@@ -320,11 +339,165 @@
             <li>出発前に一度開いておくと、通信が弱い場所でも保存済みの表示を開ける場合があります。集合場所・返却時刻のスクリーンショットも併用してね。</li>
             <li>集合場所と返却時刻だけスクリーンショットしておくと安心。</li>
             <li>家族LINEへは共有ボタンからURLを送り、全員が同じ最新版を見る。</li></ul></div>
+        <div class="decision" style="border-left-color:#0e7490"><h3>🔑 チェックインで聞く5つ（初グランピング）</h3><ul>
+            <li>マザーイルミ（16:00〜19:30）へ宿泊者は行けるか。山の上エリアへの移動方法と戻り方</li>
+            <li>BBQ開始時刻は固定か、イルミに合わせて前後できるか</li>
+            <li>シャワー・トイレの場所と使える時間、タオル・アメニティの有無</li>
+            <li>朝体験（手しぼり・アルパカのおさんぽ）の集合場所と時刻</li>
+            <li>翌日のイベント時刻（こぶた抽選・ひつじの大行進）と、雨天中止の連絡方法</li></ul></div>
         <div class="decision" style="border-left-color:#7c3aed;margin-top:10px"><h3>🟣 未確定（決めたらここを更新）</h3><ul>
             <li>海ほたるPAに寄るか（往路の余裕次第）</li>
             <li>2日目帰路の寄り道をするか（15:00出発を守れる場合のみ）</li>
             <li>バッグ・服で回る2〜3店の最終選定</li>
             <li>イルミネーションを見るか（宿泊者可否を確認後）</li></ul></div>
+    </section>
+
+
+    <section class="fade-in" id="fun">
+        <div class="sec-head"><span class="text-xl">✨</span><h2>ネットで見つけた おたのしみ</h2></div>
+        <p class="text-xs text-slate-500 mb-2 px-1">公式サイトで確認した冬限定イベントを、旅程に入る形に絞ったよ（2026/12/20確認）。だれ目線で見る？</p>
+        <div class="persona-bar" role="group" aria-label="ペルソナで絞り込み">
+            <button class="persona-btn on" data-filter="all" onclick="filterFun(this)">ぜんぶ</button>
+            <button class="persona-btn" data-filter="kaede" onclick="filterFun(this)">🐷 かえで・動物</button>
+            <button class="persona-btn" data-filter="sae" onclick="filterFun(this)">📸 さえ・写真</button>
+            <button class="persona-btn" data-filter="aya" onclick="filterFun(this)">🛍️ あや・買い物</button>
+            <button class="persona-btn" data-filter="food" onclick="filterFun(this)">🍦 グルメ</button>
+            <button class="persona-btn" data-filter="driver" onclick="filterFun(this)">🚗 運転・休憩</button>
+            <button class="persona-btn" data-filter="rain" onclick="filterFun(this)">🌧️ 雨・寒さ</button>
+            <button class="persona-btn" data-filter="budget" onclick="filterFun(this)">👛 予算</button>
+        </div>
+        <div class="fun-grid" id="funGrid">
+            <article class="fun" data-cat="kaede sae">
+                <span class="who-chip">2日目の目玉</span><span class="who-chip">写真</span>
+                <h3>🐑 ひつじの大行進〜未年編〜</h3>
+                <p class="when">12/27（日）12:30〜約15分・ひつじの牧場（山の上）</p>
+                <p>約200頭が「羊」の文字を描く、2027年未年だけの特別版。雨天・荒天は中止。場所取りは少し早めに。</p>
+                <div class="fit"><b>旅程への入れ方：</b>いまの12:30予定がそのまま本命。ランチは行進の前後に寄せて、13:00台に済ませる。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-winter-event/">公式・冬イベント</a></div>
+            </article>
+            <article class="fun" data-cat="sae kaede rain">
+                <span class="who-chip">夜の目玉</span><span class="who-chip">要当日確認</span>
+                <h3>✨ マザーイルミ 2026-2027</h3>
+                <p class="when">12/26・27とも 16:00〜19:30・山の上エリア</p>
+                <p>「光の花畑」と、日没後のマジックアワーから東京湾の夜景へ移る景色。16:30ナイトファームショー、17:00〜18:00室内うさモルタッチも。</p>
+                <div class="fit"><b>選び方：</b>A案＝BBQ・焚き火優先（無理しない）／B案＝16:00台に短時間だけイルミ→BBQ／C案＝家族で分かれて写真組だけ行く。どれが可能かは移動方法含めチェックイン時にクラブハウスで確認（未確認）。防寒は本気で。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/information/illumination2026/">公式・マザーイルミ</a></div>
+            </article>
+            <article class="fun" data-cat="kaede">
+                <span class="who-chip">かえで本命</span>
+                <h3>♨️ カピバラ温泉</h3>
+                <p class="when">15:30〜約10分・ふれあい牧場プール（要当日確認）</p>
+                <p>約40℃のお風呂につかるカピバラ。1日目はアヒルの大行進のあと、テント休憩の前に寄れるかも。</p>
+                <div class="fit"><b>旅程への入れ方：</b>14:30アヒル→15:00牧羊犬（任意）→15:30カピバラ→テント休憩。疲れていたらテント優先でOK。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-capybara-onsen/">公式・カピバラ温泉</a></div>
+            </article>
+            <article class="fun" data-cat="kaede sae rain budget">
+                <span class="who-chip">屋内候補</span><span class="who-chip">思い出づくり</span>
+                <h3>🧶 羊毛手作り体験</h3>
+                <p class="when">12/26・27とも 10:00〜16:00（15:30受付終了）・ふわもこハウス</p>
+                <p>革のキーホルダー1,000円・約15分／ふわふわ羊毛ミニタペストリー2,200円・約30分。予約不要。雨天・荒天時は休止する場合あり。</p>
+                <div class="fit"><b>旅程への入れ方：</b>寒い・雨・疲れたときの切り札。短いキーホルダーなら2日目の空き時間にも入る。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-winter-event/">公式・冬イベント</a></div>
+            </article>
+            <article class="fun" data-cat="kaede rain budget">
+                <span class="who-chip">200円</span><span class="who-chip">雨天決行</span>
+                <h3>🔎 ウォークラリー「このひつじ、だ〜れだ？」</h3>
+                <p class="when">開園〜16:00（台紙販売15:30まで）・台紙200円</p>
+                <p>場内5か所のひつじを探してキーワードを集める。景品は羊流おみくじ＆ひつじ缶バッジなど。</p>
+                <div class="fit"><b>旅程への入れ方：</b>入場したら案内所で台紙を1枚。2日間かけて、移動のついでに集めるのがちょうどいい。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-winter-event/">公式・冬イベント</a></div>
+            </article>
+            <article class="fun" data-cat="sae rain">
+                <span class="who-chip">フォトスポット</span><span class="who-chip">屋内あり</span>
+                <h3>📸 ふわもこハウス／ひつじ絵馬／バケツ羊</h3>
+                <p class="when">開園〜16:00・山の上エリア中心</p>
+                <p>羊毛バスタブとウールプールのふわもこハウス、顔出し絵馬、巨大バケツ羊オブジェ。ひつじコーデ選手権は #マザー牧場ひつじコーデ で応募可（保護者同意など規約確認）。</p>
+                <div class="fit"><b>旅程への入れ方：</b>ショーの合間の10分で1か所ずつ。雨ならふわもこハウスを優先。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-winter-event/">公式・冬イベント</a></div>
+            </article>
+            <article class="fun" data-cat="food budget">
+                <span class="who-chip">数量限定</span>
+                <h3>🍦 ふわもこひつじパフェ＆ソフトクリーム</h3>
+                <p class="when">12/26・27対象・まきばCAFE（数量限定）</p>
+                <p>ふわもこひつじパフェ770円。夜はイルミ限定キラキラ★ソフト550円（ローズマリーCAFE、〜19:30）も公式案内あり。</p>
+                <div class="fit"><b>旅程への入れ方：</b>2日目ランチ後のデザート本命。売り切れていたらソフトクリームに切り替え。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-winter-event/">公式・冬グルメ</a></div>
+            </article>
+            <article class="fun" data-cat="aya budget">
+                <span class="who-chip">セール初日</span><span class="who-chip">混雑注意</span>
+                <h3>🛍️ SUPER OUTLET SALE 初日</h3>
+                <p class="when">12/26（土）〜1/17（日）・三井アウトレットパーク</p>
+                <p>12/26は冬セールの初日。詳細は12/22公開予定と案内されていたので、出発前に公式特設ページを再確認。ピングーの冬イベントは12/30までだが、グリーティングは12/20までで26日は会えない点に注意（フォトスポット等は要確認）。</p>
+                <div class="fit"><b>旅程への入れ方：</b>初日で混む前提。TASAKI整理券→T-fal→バッグ・服→TASAKIの順と12:00出発を守る。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://mitsui-shopping-park.com/mop/special/2612_sos/">公式・セール特設</a><a target="_blank" rel="noopener" href="https://mitsui-shopping-park.com/mop/kisarazu/shopnews/">公式・ショップニュース</a></div>
+            </article>
+            <article class="fun" data-cat="driver food sae">
+                <span class="who-chip">寄る／寄らない判断</span>
+                <h3>🌊 海ほたるPA</h3>
+                <p class="when">往路は余裕があるときだけ／帰りは短時間候補</p>
+                <p>展望デッキからの東京湾の眺め、足湯やあさりグルメが候補（営業時間・店舗は公式で要確認）。冬のデッキは風が冷たい。</p>
+                <div class="fit"><b>判断ルール：</b>往路は出発が遅れたら寄らない（アウトレット9:30着優先）。帰りは渋滞情報と返却20:00を見て、寄るなら20分だけ。運転手の休憩が必要なら安全優先で寄る。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.umihotaru.com/">海ほたる公式</a><a target="_blank" rel="noopener" href="http://www.jartic.or.jp/">JARTIC交通情報</a></div>
+            </article>
+            <article class="fun" data-cat="kaede budget">
+                <span class="who-chip">当日先着</span><span class="who-chip">60分</span>
+                <h3>🦙 マザーファームツアーDX</h3>
+                <p class="when">当日予約制・先着順・大人2,000円／小人1,000円</p>
+                <p>トラクタートレインで巡り、羊へのエサやりや珍しい羊との出会いが公式案内にある。</p>
+                <div class="fit"><b>旅程への入れ方：</b>60分使うので、入れるなら何か1つと交換。2日目朝に受付状況だけ確認して、無理なら見送りでOK。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-winter-event/">公式・冬イベント</a></div>
+            </article>
+            <article class="fun" data-cat="rain driver">
+                <span class="who-chip">寒さ対策</span>
+                <h3>🧣 標高約300mの牧場は、風で冷える</h3>
+                <p class="when">12/25夜と当日朝に天気を再確認</p>
+                <p>予報は日々変わるので数値を固定しない。防寒着・帽子・手袋・カイロ、歩きやすい靴。夕方前に車で防寒を追加できると夜が楽。</p>
+                <div class="fit"><b>雨の代替：</b>アグロドームのショー2種、ふわもこハウス、室内うさモルタッチ、羊毛手作り体験を優先。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=富津市+天気+12月26日">富津の天気</a><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/thefarm/index.php">公式・グランピング</a></div>
+            </article>
+
+            <article class="fun" data-cat="kaede">
+                <span class="who-chip">かえで本命</span><span class="who-chip">抽選</span>
+                <h3>🐷 こぶたのレース</h3>
+                <p class="when">1日目13:00／2日目11:00目安・抽選券は15分前（要当日確認）</p>
+                <p>子どもが選手として一緒に走る人気イベント。参加対象や抽選場所は当日案内で確認。外れても観覧で楽しめる。</p>
+                <div class="fit"><b>旅程への入れ方：</b>1日目は到着直後で抽選に間に合わない可能性あり。その場合は2日目10:45抽選が本命。無理に走らない。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-winter-event/">公式・冬イベント</a></div>
+            </article>
+            <article class="fun" data-cat="kaede rain">
+                <span class="who-chip">屋内</span><span class="who-chip">30周年特別版</span>
+                <h3>🐑 シープショー＆牧羊犬</h3>
+                <p class="when">シープショー11:00／13:30、牧羊犬10:30／13:00／15:00目安・アグロドーム</p>
+                <p>15種類の羊と毛刈り。2027/1/11まではアグロドーム30周年特別版。雨・寒さの日の屋内候補。</p>
+                <div class="fit"><b>旅程への入れ方：</b>1日目13:30が軸。13:00はこぶたレースと牧羊犬のどちらか選ぶ。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-winter-event/">公式・冬イベント</a></div>
+            </article>
+            <article class="fun" data-cat="food kaede budget">
+                <span class="who-chip">12/20スタート</span><span class="who-chip">要当日確認</span>
+                <h3>🍓 いちご狩り（摘み取り）</h3>
+                <p class="when">フルーツ農園・土日祝9:30〜受付目安・予約不可</p>
+                <p>食べ放題ではなく、入室料500円＋摘み取りパック約500g 1,700円の案内。作況で変わるため当日確認。ハウス内では食べられない。</p>
+                <div class="fit"><b>旅程への入れ方：</b>2日目午前に空きがあれば候補。動物イベントを削ってまで行くかは家族で判断。お土産代わりにも。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/harvest/detail.php">公式・いちご狩り</a></div>
+            </article>
+            <article class="fun" data-cat="sae kaede aya">
+                <span class="who-chip">12/30まで</span><span class="who-chip">会える日は終了</span>
+                <h3>🐧 ピングーのフォトスポット</h3>
+                <p class="when">12/1〜30・サービスラウンジ</p>
+                <p>フォトスポットは12/26も対象期間。ただしグリーティング・撮影会・ワークショップは12/20まで、POP UPは12/25までで、26日は会えない・買えない点に注意。</p>
+                <div class="fit"><b>旅程への入れ方：</b>買い物の合間に写真1枚だけ。探し回って12:00出発を遅らせない。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://mitsui-shopping-park.com/mop/kisarazu/special/2611_pingu/">公式・ピングー特設</a></div>
+            </article>
+            <article class="fun" data-cat="driver rain budget">
+                <span class="who-chip">初グランピング</span><span class="who-chip">未確認あり</span>
+                <h3>🏕️ 冬グランピングの注意</h3>
+                <p class="when">THE FARM・冬イベント12/1〜1/10</p>
+                <p>クリスマスケーキと蹄鉄リースは12/25までで26日宿泊は対象外。テントサウナは強風破損で休止案内あり（要再確認）。お風呂・シャワーの条件はチェックインで確認を。</p>
+                <div class="fit"><b>旅程への入れ方：</b>期待しすぎない代わりに、BBQ・焚き火・星空を主役に。チェックインで聞く5つを先に確認。</div>
+                <div class="links"><a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-glamping-event/">公式・グランピング冬イベント</a></div>
+            </article>
+        </div>
+        <div class="official-note">公式リンク集（2026/12/20確認）：<a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/info/2026-winter-event/">マザー牧場・冬イベント</a>／<a target="_blank" rel="noopener" href="https://www.motherfarm.co.jp/information/illumination2026/">マザーイルミ</a>／<a target="_blank" rel="noopener" href="https://mitsui-shopping-park.com/mop/special/2612_sos/">アウトレットセール</a>／<a target="_blank" rel="noopener" href="https://www.umihotaru.com/">海ほたる</a>／<a target="_blank" rel="noopener" href="http://www.jartic.or.jp/">交通情報</a>。イベント時刻・開催可否は当日案内が優先です。イベント前はトイレと水分補給を先に。遠方の家族へは共有ボタンでこのURLを送ると、同じ旅程を見られます。</div>
     </section>
 
     <!-- ===== 旅のメンバー ===== -->
@@ -418,25 +591,25 @@
             </div>
             <div class="day-body">
             <div class="hrow" data-name="レンタカー しゅっぱつ" data-t="08:00" data-tip="うんてんめんきょ、わすれてない？ まずは てつづきから🚗"><div class="hh">8:00</div><div class="hb"><b>ニッポンレンタカー 下北沢駅前営業所</b>で手続き・出発（カレンダー予定／予約確認メール）。</div></div>
-            <div class="hrow" data-name="アクアライン ドライブ" data-t="08:15" data-tip="うみの うえを はしるよ！ アクアラインは まどから うみが みえる🚗"><div class="hh">8:15</div><div class="hb"><span class="mv">移動：</span>首都高3号渋谷線〜中央環状線〜湾岸線〜<b>東京湾アクアライン</b>経由で<b>木更津金田IC</b>へ（約43km・約56分）。<span class="sug">寄り道候補：海ほたるPA（未確定）</span></div></div>
-            <div class="hrow" data-name="TASAKIの せいりけん" data-t="09:30" data-tip="こんでると せいりけんの ことが あるよ。まず かくにん！🎫"><div class="hh">9:30</div><div class="hb"><b>三井アウトレットパーク 木更津 着 → まず TASAKI（1100区画）へ</b>。混雑時は整理券制になることがあるので、配布していれば代表1人が先に確保。そのあとカフェで一息（カフェは9:30オープン）。<span class="sug">あやさんの希望リスト対応：ティファール→バッグ・服→タサキのパール→（予算と相談で）服</span></div></div>
+            <div class="hrow" data-name="アクアライン ドライブ" data-t="08:15" data-tip="うみの うえを はしるよ！ アクアラインは まどから うみが みえる🚗"><div class="hh">8:15</div><div class="hb"><span class="mv">移動：</span>首都高3号渋谷線〜中央環状線〜湾岸線〜<b>東京湾アクアライン</b>経由で<b>木更津金田IC</b>へ（約43km・約56分）。<span class="sug">寄り道候補：海ほたるPA（出発が遅れたら寄らない。寄るなら展望デッキ20分だけ）</span></div></div>
+            <div class="hrow" data-name="TASAKIの せいりけん" data-t="09:30" data-tip="こんでると せいりけんの ことが あるよ。まず かくにん！🎫"><div class="hh">9:30</div><div class="hb"><b>三井アウトレットパーク 木更津 着 → まず TASAKI（1100区画）へ</b>。12/26はSUPER OUTLET SALE初日で混雑前提。混雑時は整理券制になることがあるので、配布していれば代表1人が先に確保。そのあとカフェで一息（カフェは9:30オープン）。<span class="sug">あやさんの希望リスト対応：ティファール→バッグ・服→タサキのパール→（予算と相談で）服</span></div></div>
             <div class="hrow" data-name="ティファール" data-t="10:00" data-tip="あやさんの ほんめい！ フライパンや なべは おもいから、とりおき できるか きいてみよう🍳"><div class="hh">10:00</div><div class="hb"><b>T-fal Outlet Store（3390区画）</b>🍳 開店直後に本命から。鍋・フライパンなど重いものは、取り置き・後での引き取りができるか最初に確認を。</div></div>
             <div class="hrow" data-name="バッグと ふく" data-t="10:30" data-tip="3000〜4000ばんだいに あつまってるよ。2〜3てんに しぼると じかんが たりる👜"><div class="hh">10:30</div><div class="hb"><b>バッグ＆服は 3000〜4000番台でまとめて</b>👜 バッグ：GUCCI（3030）／COACH（4050・4150）／CELINE（4090）／LOEWE（4120）／LONGCHAMP（4190）。服：POLO RALPH LAUREN（3120）／ARMANI OUTLET（3230）。全部は回れないので事前に2〜3店へ絞るのが効率的。</div></div>
             <div class="hrow" data-name="タサキの パール" data-t="11:20" data-tip="パールを じっくり みよう。かうか どうかの 判断は 11:50までに💎"><div class="hh">11:20</div><div class="hb"><b>TASAKI（1100区画）でパール本番</b>💎 整理券の指定時間に合わせてこの枠に。じっくり見て、購入判断は11:50までに。</div></div>
             <div class="hrow" data-name="テイクアウト" data-t="11:50" data-tip="ランチは テイクアウトに へんこう。しゅっぱつは 12:00 きっちり🚗"><div class="hh">11:50</div><div class="hb"><b>テイクアウト受け取り・出発準備</b>。効率優先のため、ランチはフードコート（10:30開店）のテイクアウトに変更して車内／牧場で。本格ランチは2日目の牧場グルメでしっかり。</div></div>
             <div class="hrow" data-name="マザー牧場へ いどう" data-t="12:00" data-tip="つぎは ぼくじょう！ やまの ほうへ ドライブ🚗"><div class="hh">12:00</div><div class="hb"><span class="mv">移動：</span>館山自動車道（富津中央IC）経由で<b>マザー牧場</b>へ（約38.6km・約42分）。</div></div>
             <div class="hrow" data-name="ぼくじょう とうちゃく" data-t="12:50" data-tip="まきば駐車場の グランピング専用ゾーンに とめて、クラブハウスから はいろう🐄"><div class="hh">12:50</div><div class="hb"><b>マザー牧場 着・入場受付</b>。まきば駐車場の「グランピング専用ゾーン」に停め、クラブハウス入口から無料入場。</div></div>
-            <div class="hrow" data-name="こぶたの レース" data-t="13:00" data-tip="ちゅうせんけんは 12:45から！ はやめに 会場へ🐷"><div class="hh">13:00</div><div class="hb"><b>こぶたのレース</b>🐷（抽選券配布 12:45〜）／牧羊犬とまきばの仲間たち。</div></div>
+            <div class="hrow" data-name="こぶたの レース" data-t="13:00" data-tip="ちゅうせんけんは 12:45から！ はやめに 会場へ🐷"><div class="hh">13:00</div><div class="hb"><b>こぶたのレース観覧／牧羊犬とまきばの仲間たち</b>🐷 抽選券配布12:45〜は到着12:50目安だと間に合わない可能性が高い。選手参加は2日目10:45抽選が本命。1日目は観覧できればラッキー、無理なら牧羊犬へ。</div></div>
             <div class="hrow" data-name="シープショー" data-t="13:30" data-tip="ひつじの ショーと、うしの ちちしぼり たいけん🐑"><div class="hh">13:30</div><div class="hb"><b>アグロドーム「シープショー」</b>🐑／乳牛の手しぼり体験（13:30〜13:45）。</div></div>
             <div class="hrow" data-name="チェックイン" data-t="14:00" data-tip="イベントの あいまに、クラブハウスで かぎを うけとろう🔑"><div class="hh">14:00</div><div class="hb"><b>グランピング チェックイン</b>（14:00以降）。クラブハウスで「ドームテントスカイプレミアム」の鍵を受け取り。<span class="sug">イベントの合間に済ませると夜が楽</span></div></div>
             <div class="hrow" data-name="アヒルの 大行進" data-t="14:30" data-tip="アヒルが ずらっと あるくよ！ みのがさないで🦆"><div class="hh">14:30</div><div class="hb"><b>アヒルの大行進</b>🦆（14:30〜14:45）。</div></div>
-            <div class="hrow" data-name="テントで ひとやすみ" data-t="15:30" data-tip="フリードリンクと バターづくり たいけんも あるよ🧈"><div class="hh">15:30</div><div class="hb"><b>テントでひと休み</b>。フリードリンクや宿泊者限定のバター作り体験も。牧場の開園は16:00まで。</div></div>
+            <div class="hrow" data-name="テントで ひとやすみ" data-t="15:30" data-tip="フリードリンクと バターづくり たいけんも あるよ🧈"><div class="hh">15:30</div><div class="hb"><b>カピバラ温泉15:30（任意）→テントでひと休み</b>。フリードリンクや宿泊者限定のバター作り体験も。16:00からはマザーイルミ開始（BBQと重なるため、チェックイン時に行けるか確認）。</div></div>
             <div class="hrow" data-name="BBQ スタート" data-t="17:00" data-tip="テントの まえの デッキで BBQ！ ギュウロースと ソーセージ🔥"><div class="hh">17:00</div><div class="hb"><b>プライベートBBQ</b>🔥 屋根・カーテン・ガスストーブ付きデッキで。牛ロースステーキ・手造りソーセージ・ジャーサラダ・特製ミルクスープ・スモアなど。</div></div>
             <div class="hrow" data-name="たきびと 星空" data-t="19:30" data-tip="キャンプファイヤーで マシュマロを やこう。星も みえるかな🌌"><div class="hh">19:30</div><div class="hb"><b>焚き火ナイト</b>🌌 キャンプファイヤーで焼きマシュマロや星空観賞。</div></div>
             <div class="hrow" data-t="21:00"><div class="hh">21:00</div><div class="hb">BBQ・焚き火はこの頃まで。<b>22:00以降は静寂時間</b>。</div></div>
             <div class="memo"><i class="fa-solid fa-route"></i><span><b>アウトレットの効率ルート（公式フロアガイドで区画を確認済み）</b><br>
                 狙う店は2つの固まりに分かれます：<b>TASAKI（1100）</b> と、<b>T-fal（3390）＋バッグ・服の3000〜4000番台</b>。そこで「到着直後にTASAKIの整理券だけ確保 → 開店と同時にT-fal → 同じ番台でバッグ・服 → 最後にTASAKI本番」の順が最短です。12/26は歳末の土曜で混雑必至。<b>12:00出発は厳守</b>し、ランチはテイクアウトに寄せています。</span></div>
-            <div class="memo"><i class="fa-solid fa-ticket"></i><span><b>抽選券の時間</b>　こぶたのレースの抽選券は <b>12:45〜</b> 配布。入場受付と前後するので、着いたらまず会場の場所を確認を。</span></div>
+            <div class="memo"><i class="fa-solid fa-ticket"></i><span><b>抽選券の時間</b>　1日目12:45配布は到着12:50目安では間に合わない可能性が高い。選手参加は<b>2日目10:45〜</b>を本命に。1日目は観覧／牧羊犬に切り替え。</span></div>
             <div class="memo"><i class="fa-solid fa-clock"></i><span><b>開園時間</b>　マザー牧場の12月土日祝は <b>9:30〜16:00</b>。午後のイベントは 13:00／13:30／14:30 に集中。チェックイン（14:00〜）は合間に。</span></div>
             <div class="memo"><i class="fa-solid fa-temperature-low"></i><span><b>防寒は本気で</b>　12月の牧場の夜はかなり冷えます。BBQデッキにはガスストーブがありますが、厚手の上着・手袋・カイロを。</span></div>
             </div>
@@ -460,8 +633,8 @@
             <div class="hrow" data-name="チェックアウト" data-t="09:00" data-tip="わすれもの チェック！ 車は そのまま とめておけるよ🚗"><div class="hh">9:00</div><div class="hb"><b>身支度・チェックアウト（10:00まで）</b>。荷物を車に積み込み、車はそのまま「まきば駐車場」へ（2日目も入場・駐車無料）。</div></div>
             <div class="hrow" data-name="うさモルタッチ" data-t="10:00" data-tip="うさぎと モルモットに さわれるよ🐰"><div class="hh">10:00</div><div class="hb"><b>うさモルタッチ</b>🐰／乳牛の手しぼり体験（10:00〜10:15）。</div></div>
             <div class="hrow" data-name="こぶたの レース" data-t="11:00" data-tip="ちゅうせんけんは 10:45から！ きょうも チャレンジ🐷"><div class="hh">11:00</div><div class="hb"><b>こぶたのレース</b>🐷（抽選券配布 10:45〜）。</div></div>
-            <div class="hrow" data-name="ひつじの 大行進" data-t="12:30" data-tip="200とうの ひつじが だいぎょうしん！ いちにち 1かいの 大迫力🐑"><div class="hh">12:30</div><div class="hb"><b>ひつじの大行進</b>🐑 約200頭の大迫力ショー・1日1回のみ。</div></div>
-            <div class="hrow" data-name="ランチと おみやげ" data-t="13:00" data-tip="ジンギスカンと ソフトクリーム！ おみやげも ここで🍦"><div class="hh">13:00</div><div class="hb"><b>ランチ＆お土産</b>🍦 牧場内でジンギスカンやソフトクリーム。お土産選びもここで済ませる。</div></div>
+            <div class="hrow" data-name="ひつじの 大行進" data-t="12:30" data-tip="200とうの ひつじが だいぎょうしん！ いちにち 1かいの 大迫力🐑"><div class="hh">12:30</div><div class="hb"><b>ひつじの大行進〜未年編〜</b>🐑 約200頭が「羊」の文字を描く特別版・1日1回のみ。</div></div>
+            <div class="hrow" data-name="ランチと おみやげ" data-t="13:00" data-tip="ジンギスカンと ソフトクリーム！ おみやげも ここで🍦"><div class="hh">13:00</div><div class="hb"><b>ランチ＆お土産</b>🍦 ジンギスカン、数量限定ふわもこひつじパフェ（まきばCAFE）やソフトクリーム。ウォークラリーの景品交換も忘れずに。</div></div>
             <div class="hrow" data-name="しゅっぱつ じゅんび" data-t="14:30" data-tip="トイレと にもつを すませて、15:00には でよう🚗"><div class="hh">14:30</div><div class="hb"><b>出発準備</b>。トイレ・荷物確認。<span class="sug">帰りの渋滞を避けるため15:00出発を厳守</span></div></div>
             <div class="hrow" data-name="きろへ しゅっぱつ" data-t="15:00" data-tip="たのしかったね！ かえりも 安全うんてんで🚗"><div class="hh">15:00</div><div class="hb"><span class="mv">移動：</span><b>マザー牧場 出発 → 下北沢へ</b>。館山道〜東京湾アクアライン〜首都高経由（約78.7km・通常約1時間34分）。</div></div>
             <div class="hrow" data-name="したきたざわ とうちゃく" data-t="17:30" data-tip="おつかれさま！ あとは ガソリンを いれて へんきゃくだけ⛽"><div class="hh">17:30</div><div class="hb"><b>下北沢 着（目安）</b>。周辺で給油。</div></div>
@@ -501,7 +674,7 @@
         <div class="kidbox">
             <div class="flex items-center justify-between mb-1">
                 <h3>できたら タップ！</h3>
-                <span class="text-xs font-bold text-amber-700" id="stampCount">0 / 8</span>
+                <span class="text-xs font-bold text-amber-700" id="stampCount">0 / 12</span>
             </div>
             <p class="text-[11px] text-amber-700 mb-3">やったことを おして スタンプを あつめよう！</p>
             <div class="stamps" id="stamps"></div>
@@ -557,6 +730,7 @@
     <button onclick="jumpNow()"><span class="bi">🕐</span>いま</button>
     <a href="#d1"><span class="bi">🛍️</span>1日目</a>
     <a href="#d2"><span class="bi">🐑</span>2日目</a>
+    <a href="#fun"><span class="bi">✨</span>おたのしみ</a>
     <a href="#pack"><span class="bi">🧳</span>持ち物</a>
     <a href="#decisions"><span class="bi">🆘</span>困った時</a>
 </nav>
@@ -804,7 +978,11 @@
         {k:'e', em:'🥛', n:'ちちしぼり たいけん'},
         {k:'f', em:'🔥', n:'BBQ＆たきび'},
         {k:'g', em:'🌌', n:'ほしぞら'},
-        {k:'h', em:'🍦', n:'ソフトクリーム'}
+        {k:'h', em:'🍦', n:'ソフトクリーム'},
+        {k:'i', em:'♨️', n:'カピバラおんせん'},
+        {k:'j', em:'🐏', n:'ひつじの大行進'},
+        {k:'k', em:'🔎', n:'ウォークラリー'},
+        {k:'l', em:'✨', n:'イルミ・しゃしん'}
     ];
     function loadStamps(){ try { return JSON.parse(localStorage.getItem('kisarazu_stamps')||'{}'); } catch(e){ return {}; } }
     function renderStamps(){
@@ -842,9 +1020,9 @@
     // ===== 持ち物リスト =====
     var PACK = [
         ['ぜったい わすれない', ['うんてんめんきょしょう','よやく かくにん（スマホ）','さいふ・げんきん','スマホ＋じゅうでんき','けんこうほけんしょう','くすり・ばんそうこう']],
-        ['ふゆの ひっす', ['あつての うわぎ','てぶくろ・ぼうし','カイロ','リップクリーム','マフラー','レインコート・おりたたみ傘','かえの くつした・タオル']],
+        ['ふゆの ひっす', ['あつての うわぎ','てぶくろ・ぼうし','カイロ','リップクリーム','マフラー','レインコート・おりたたみ傘','かえの くつした・タオル','ちいさい タオル（海ほたる足湯用）']],
         ['グランピング・BBQ', ['かいちゅうでんとう','モバイルバッテリー','ほしぞら アプリ','ブランケット','ウェットティッシュ']],
-        ['こどもの もの', ['きがえ（あつて）','おやつ（ドライブ用）','のみもの','エコバッグ','おきにいりの ぬいぐるみ','パジャマ・はぶらし']]
+        ['こどもの もの', ['きがえ（あつて）','おやつ（ドライブ用）','のみもの','エコバッグ','おきにいりの ぬいぐるみ','パジャマ・はぶらし','こぜに（エサやり・ウォークラリー台紙用）','もこもこ小物（ひつじコーデ用・任意）']]
     ];
     function loadPack(){ try { return JSON.parse(localStorage.getItem('kisarazu_pack')||'{}'); } catch(e){ return {}; } }
     function renderPack(){
@@ -911,6 +1089,15 @@
     refresh();
     setInterval(refresh, 60000);          // 毎分更新
     // 起動時は上部カードを見せる（自動スクロールしない）
+
+    function filterFun(btn){
+        document.querySelectorAll('.persona-btn').forEach(function(b){b.classList.remove('on')});
+        btn.classList.add('on');
+        var f=btn.dataset.filter;
+        document.querySelectorAll('#funGrid .fun').forEach(function(card){
+            card.classList.toggle('hide', f!=='all' && card.dataset.cat.split(' ').indexOf(f)===-1);
+        });
+    }
 </script>
 
 </body>
